@@ -1,0 +1,328 @@
+/* =================================================
+   SAGE / PINTEREST DASHBOARD THEME (CLEAN VERSION)
+================================================= */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   ROOT & GLOBAL
+========================= */
+:root {
+    --sage-dark: #3f5f5b;
+    --sage: #4f6f6b;
+    --sage-soft: #e8f2f0;
+    --cream: #f6fbfa;
+    --gold: #d6aa2c;
+
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+}
+
+body {
+    background: var(--sage-soft);
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar {
+    height: 70px;
+    padding: 0 28px;
+    background: linear-gradient(180deg, #3f5f5b, #355450);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar span {
+    color: #e5e7eb;
+}
+
+.topbar .btn-outline-danger {
+    color: #fff;
+    border-color: rgba(255,255,255,0.4);
+}
+
+.topbar .btn-outline-danger:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+.app-wrapper {
+    flex: 1;
+    display: flex;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    width: 240px;
+    height: calc(100vh - 70px);
+    position: sticky;
+    top: 70px;
+    padding: 24px 16px;
+    background: linear-gradient(180deg, #3f5f5b, #355450);
+    border-radius: 0 28px 28px 0;
+}
+
+.sidebar-profile {
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.sidebar-avatar {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+
+.sidebar-name {
+    font-weight: 700;
+    color: #fff;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    border-radius: 14px;
+    color: #d1e7e3;
+    transition: 0.25s;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+}
+
+.sidebar-link.active {
+    background: #ffffff;
+    color: var(--sage-dark);
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content {
+    flex: 1;
+    padding: 28px;
+    background: var(--cream);
+    border-radius: 28px 0 0 28px;
+}
+
+/* =========================
+   CARD (STAT & TABLE)
+========================= */
+.card {
+    background: #ffffff;
+    border-radius: 22px;
+    border: none;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+.card-body {
+    position: relative;
+    z-index: 1;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-body::before {
+    pointer-events: none;
+    z-index: 1;
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%);
+}
+
+/* =========================
+   ICON BOX
+========================= */
+.icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--sage-soft);
+    color: var(--sage-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-box i {
+    font-size: 1.4rem;
+}
+
+/* =========================
+   TABLE PREMIUM
+========================= */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: none;
+    letter-spacing: 0.06em;
+}
+
+.table tbody tr {
+    background: #ffffff;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    border-radius: 16px;
+}
+
+.table tbody td {
+    border: none;
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+
+/* rounded row */
+.table tbody td:first-child {
+    border-radius: 16px 0 0 16px;
+}
+
+.table tbody td:last-child {
+    border-radius: 0 16px 16px 0;
+}
+
+/* =========================
+   BADGE STATUS
+========================= */
+.badge {
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, #f7e3a1, #d6aa2c);
+    color: #5c4400;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, #bfe5d9, #4f6f6b);
+    color: #0f2e2a;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: transparent;
+}
+
+.btn-sutura {
+    background: linear-gradient(135deg, #3f5f5b, #2f4f4f);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-sutura:hover {
+    background: linear-gradient(135deg, #4e726d, #3a5f5b);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.2);
+}
+
+.btn-sutura i {
+    font-size: 1.1rem;
+}
+
+.btn-sutura-outline {
+    background: #ffffff;
+    color: #3f5f5b;
+    border: 2px solid #3f5f5b;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.btn-sutura-outline:hover {
+    background: #3f5f5b;
+    color: #ffffff;
+}
+
+/* ===============================
+   HARD FIX CLICKABLE AREA (100%)
+=============================== */
+
+/* pastikan semua layout tidak nutup */
+.page-wrapper,
+.app-wrapper,
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* semua card & isi card DI ATAS */
+.card,
+.card-body,
+.card-body * {
+    position: relative;
+    z-index: 999;
+}
+
+/* efek dekorasi TIDAK BOLEH tangkap klik */
+.card-body::before {
+    pointer-events: none !important;
+    z-index: -1;
+}
+
+/* tombol dan link DIPAKSA klik */
+a,
+button {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 1000;
+}
